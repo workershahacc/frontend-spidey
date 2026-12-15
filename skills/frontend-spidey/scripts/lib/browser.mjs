@@ -74,7 +74,8 @@ export async function visit(context, url, { device, timeout, wait, shotDir, shot
   const origin = new URL(url).origin;
   page.on('pageerror', (err) => load.errors.push(String(err?.message || err)));
   page.on('console', (msg) => {
-    if (msg.type() === 'error') load.errors.push(msg.text());
+    // Failed downloads are reported from the network with their address, so the browser's own copy of them is left out here.
+    if (msg.type() === 'error' && !/^Failed to load resource\b/.test(msg.text())) load.errors.push(msg.text());
   });
   page.on('response', (res) => {
     const req = res.request();
