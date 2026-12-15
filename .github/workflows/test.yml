@@ -53,7 +53,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          node skills/frontend-spidey/scripts/spidey.mjs https://info.cern.ch/ --pages 6 --out "$RUNNER_TEMP/cern"
+          node skills/frontend-spidey/scripts/spidey.mjs http://info.cern.ch/ --pages 6 --out "$RUNNER_TEMP/cern"
           code=$?
           set -e
           echo "exit code $code"
@@ -64,11 +64,11 @@ jobs:
         shell: bash
         run: |
           set +e
-          node skills/frontend-spidey/scripts/spidey.mjs https://books.toscrape.com/ --pages 8 --devices all --out "$RUNNER_TEMP/books"
+          node skills/frontend-spidey/scripts/spidey.mjs http://books.toscrape.com/ --pages 8 --devices all --out "$RUNNER_TEMP/books"
           code=$?
           set -e
           echo "exit code $code"
-          test "$code" -ne 64
+          test "$code" -le 1
           test -s "$RUNNER_TEMP/books/report.html"
       - uses: actions/upload-artifact@v4
         if: always()
