@@ -1,0 +1,5 @@
+# Reports show unfinished pages; a saved session signs in as you.
+.frontend-spidey/
+node_modules/
+.claude/settings.local.json
+*.log

@@ -1,0 +1,81 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: npm test (${{ matrix.os }}, Node ${{ matrix.node }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 24]
+    runs-on: ${{ matrix.os }}
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts
+      # No browser here: the unit tests run and the end-to-end test reports itself as skipped.
+      - run: npm test
+
+  browser:
+    name: real browser (fixture site and a public site)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Every test, including the end-to-end run against the fixture site
+        run: npm test
+      # A public site that predates phones (no viewport tag), so the phone checks must find problems.
+      - name: A public site finishes, writes a full report and exits 1 for its findings
+        shell: bash
+        run: |
+          set +e
+          node skills/frontend-spidey/scripts/spidey.mjs https://info.cern.ch/ --pages 6 --out "$RUNNER_TEMP/cern"
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -eq 1
+          grep -q 'Phones show a shrunken desktop page' "$RUNNER_TEMP/cern/report.md"
+          ls "$RUNNER_TEMP/cern/screenshots" | grep -q 'phone-page.jpg'
+      - name: A modern public site built for crawling practice
+        shell: bash
+        run: |
+          set +e
+          node skills/frontend-spidey/scripts/spidey.mjs https://books.toscrape.com/ --pages 8 --devices all --out "$RUNNER_TEMP/books"
+          code=$?
+          set -e
+          echo "exit code $code"
+          test "$code" -ne 64
+          test -s "$RUNNER_TEMP/books/report.html"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-site-reports
+          path: |
+            ${{ runner.temp }}/cern
+            ${{ runner.temp }}/books
+          include-hidden-files: true
+          retention-days: 7
