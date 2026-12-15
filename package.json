@@ -12,7 +12,7 @@
     "playwright": "1.66.0"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node tests/run.mjs",
     "doctor": "node skills/frontend-spidey/scripts/spidey.mjs doctor"
   }
 }

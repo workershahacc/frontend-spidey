@@ -30,6 +30,24 @@ No source code from them is copied into this repository. Packages are installed 
 | [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) | MIT | Defining brand tokens in a theme |
 | [shadcn/ui](https://github.com/shadcn-ui/ui) | MIT | One set of shared components |
 
-## Front-end design repositories from Het's GitHub stars
+## Bundled design skills
 
-To be added. These are the front-end design skills and whole-codebase design review repositories that frontend-spidey brings together. Each will be listed here with its author and licence, and how it is used; any whose licence does not allow reuse will be linked only.
+Copied unmodified into `skills/`, each with its licence and an `UPSTREAM.md` naming the commit. Their licences, not this repository's MIT licence, cover those folders.
+
+| Skill | Project | By | Licence | Commit |
+| --- | --- | --- | --- | --- |
+| `hallmark` | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | The Hallmark contributors, made by Together AI | MIT | `04977e1` |
+| `frontend-ui-engineering` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Addy Osmani | MIT | `57d90c8` |
+| `accessibility-engineering` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Addy Osmani | MIT | `57d90c8` |
+| `cross-browser-testing` | [petrkindlmann/qa-skills](https://github.com/petrkindlmann/qa-skills) | Petr Kindlmann | MIT | `5087a34` |
+| `visual-testing` | [petrkindlmann/qa-skills](https://github.com/petrkindlmann/qa-skills) | Petr Kindlmann | MIT | `5087a34` |
+
+## Looked at and left out
+
+These were considered and are not bundled. Each licence would allow reuse; they were left out because they are not front-end design review.
+
+| Project | Licence | Why it is not here |
+| --- | --- | --- |
+| [MengTo/threeui](https://github.com/MengTo/threeui) | MIT | A 3D UI component catalogue to build with, not a review |
+| [h4ckf0r0day/obscura](https://github.com/h4ckf0r0day/obscura) | Apache-2.0 | A headless browser engine; frontend-spidey already renders with Playwright |
+| The other skills in addyosmani/agent-skills and petrkindlmann/qa-skills | MIT | General engineering and QA, not design; `mobile-testing` covers native apps, not websites |

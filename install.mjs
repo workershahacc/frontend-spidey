@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Installs /frontend-spidey and /spidey-eyes for Claude Code on Windows, macOS and Linux. Node 20+.
-//   node install.mjs              link both into ~/.claude/skills/, then install Playwright, Chromium and axe-core (asks first)
+//   node install.mjs              link both, and the bundled design skills, into ~/.claude/skills/, then install Playwright, Chromium and axe-core (asks first)
+//   node install.mjs --core       link only /frontend-spidey and /spidey-eyes, not the bundled design skills
 //   node install.mjs --yes        the same without the question
 //   node install.mjs --links-only link the commands and install nothing
 //   node install.mjs --uninstall  remove the links
@@ -19,17 +20,21 @@ if (major < 20) {
   process.exit(1);
 }
 
-const { values } = parseArgs({ options: { yes: { type: 'boolean' }, 'links-only': { type: 'boolean' }, uninstall: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } });
+const { values } = parseArgs({ options: { yes: { type: 'boolean' }, 'links-only': { type: 'boolean' }, core: { type: 'boolean' }, uninstall: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } });
 if (values.help) {
-  console.log('node install.mjs [--yes] [--links-only] | --uninstall');
+  console.log('node install.mjs [--yes] [--links-only] [--core] | --uninstall');
   process.exit(0);
 }
 
 // /frontend-spidey finds and fixes; /spidey-eyes finds and asks before changing anything.
 const NAMES = ['frontend-spidey', 'spidey-eyes'];
+// Design skills bundled from other projects (see CREDITS.md). /frontend-spidey reads them; each is also its own command.
+// If you already have one of these names installed, yours is kept.
+const BUNDLED = ['hallmark', 'frontend-ui-engineering', 'accessibility-engineering', 'visual-testing', 'cross-browser-testing'];
 const repo = dirname(fileURLToPath(import.meta.url));
 const skills = join(process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude'), 'skills');
 const pairs = NAMES.map((name) => ({ source: join(repo, 'skills', name), link: join(skills, name) }));
+const bundled = values.core ? [] : BUNDLED.map((name) => ({ name, source: join(repo, 'skills', name), link: join(skills, name) }));
 const script = join(repo, 'skills', 'frontend-spidey', 'scripts', 'spidey.mjs');
 
 /** A link this installer made: a symlink or junction. Anything else at that path is the user's and is left alone. */
@@ -51,6 +56,13 @@ if (values.uninstall) {
       console.log(`${link} is a real folder, not a link from this installer. Left it alone.`);
     }
   }
+  // A bundled skill's link is removed only when it points into this folder; one you installed yourself stays.
+  for (const { source, link } of BUNDLED.map((name) => ({ source: join(repo, 'skills', name), link: join(skills, name) }))) {
+    if (isLink(link) && resolve(dirname(link), readlinkSync(link)) === resolve(source)) {
+      rmSync(link);
+      console.log(`Removed ${link}`);
+    }
+  }
   console.log(`To remove everything, delete this folder too: ${repo}`);
   console.log("Playwright's browser stays in its shared cache; `npx playwright uninstall` in this folder removes it if nothing else uses it.");
   process.exit(0);
@@ -67,6 +79,15 @@ for (const { source: from, link } of pairs) {
   if (isLink(link)) {
     if (resolve(dirname(link), readlinkSync(link)) !== resolve(from)) console.log(`Replacing the old link (it pointed to ${readlinkSync(link)})`);
     rmSync(link);
+  }
+  symlinkSync(from, link, process.platform === 'win32' ? 'junction' : 'dir');
+  console.log(`Linked ${link} -> ${from}`);
+}
+for (const { name, source: from, link } of bundled) {
+  if (isLink(link) && resolve(dirname(link), readlinkSync(link)) === resolve(from)) continue; // already linked here
+  if (exists(link)) {
+    console.log(`Kept your own ${name} at ${link}; /frontend-spidey uses it as it is.`);
+    continue;
   }
   symlinkSync(from, link, process.platform === 'win32' ? 'junction' : 'dir');
   console.log(`Linked ${link} -> ${from}`);

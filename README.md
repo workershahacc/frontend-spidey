@@ -7,6 +7,7 @@ It adds two commands, `/frontend-spidey` and `/spidey-eyes`. Each one opens **ev
 > **No tool can tell you a design is good, and this one does not claim to.** It measures problems that can be measured. A clean report means those checks found nothing, not that nothing is there. Claude's look at the screenshots, and yours on a real phone, cover the rest.
 
 - [What it checks](#what-it-checks)
+- [Design skills it brings together](#design-skills-it-brings-together)
 - [Install](#install)
 - [Use](#use)
 - [Reading the report](#reading-the-report)
@@ -39,6 +40,20 @@ Then Claude looks at the screenshots for what numbers cannot judge: alignment, s
 
 What is checked, against which standard, and at what threshold is in [docs/coverage.md](docs/coverage.md).
 
+## Design skills it brings together
+
+Numbers catch broken layouts; they do not catch a page that looks generated, a component with no focus state, or a Safari-only bug. For that, frontend-spidey bundles five open-source design skills, unmodified and under their own licences, and `/frontend-spidey` reads them at the right step. Each also works on its own as a command.
+
+| Skill | From | What `/frontend-spidey` uses it for |
+| --- | --- | --- |
+| `hallmark` | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) (MIT) | Judging the screenshots against its Floor of tells that make an interface look machine-made, an optional full design audit (`audit`, report only, on your yes), and token formats for the agreed brand |
+| `frontend-ui-engineering` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) | How fixed components are built: responsive, every state, accessible by default |
+| `accessibility-engineering` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) | Keyboard, focus, screen-reader and contrast triage beyond the automatic rules |
+| `cross-browser-testing` | [petrkindlmann/qa-skills](https://github.com/petrkindlmann/qa-skills) (MIT) | Safari and iPhone differences |
+| `visual-testing` | [petrkindlmann/qa-skills](https://github.com/petrkindlmann/qa-skills) (MIT) | Screenshot tests that keep the fixed pages from breaking again (on your yes, since it adds to your project) |
+
+Each bundled folder under `skills/` has an `UPSTREAM.md` naming the exact commit it was copied from, and its licence beside it.
+
 ## Install
 
 You need [Node.js](https://nodejs.org) 20 or newer, [Git](https://git-scm.com) and Claude Code.
@@ -59,7 +74,7 @@ git clone https://github.com/workershahacc/frontend-spidey "$HOME\frontend-spide
 node "$HOME\frontend-spidey\install.mjs"
 ```
 
-The installer links both commands into `~/.claude/skills/` (or `$CLAUDE_CONFIG_DIR/skills`) as `frontend-spidey` and `spidey-eyes`. **Keep the cloned folder**: the links point to it. If a folder with either name is already there and was not made by this installer, it stops and changes nothing.
+The installer links both commands into `~/.claude/skills/` (or `$CLAUDE_CONFIG_DIR/skills`) as `frontend-spidey` and `spidey-eyes`, and the five bundled design skills beside them. **Keep the cloned folder**: the links point to it. If a folder named `frontend-spidey` or `spidey-eyes` is already there and was not made by this installer, it stops and changes nothing. If you already have one of the bundled skills installed, yours is kept and used. Add `--core` to link only the two commands.
 
 It then asks before installing what the check needs to see pages like a visitor: [Playwright](https://playwright.dev) and [axe-core](https://github.com/dequelabs/axe-core) at the exact versions in `package-lock.json` (with install scripts off), and Playwright's Chromium browser (about 150 MB). Add `--yes` to skip the question, or `--links-only` to install nothing.
 
@@ -76,7 +91,7 @@ node "$HOME\frontend-spidey\skills\frontend-spidey\scripts\spidey.mjs" doctor
 ### Update and uninstall
 
 - **Update:** run `git pull` in the cloned folder, then `node install.mjs` again so the packages match.
-- **Uninstall:** run `node install.mjs --uninstall` in the cloned folder. It removes both links (never a folder it did not make); then you can delete the cloned folder.
+- **Uninstall:** run `node install.mjs --uninstall` in the cloned folder. It removes the links it made (never a folder, and never a skill you installed yourself); then you can delete the cloned folder.
 
 ## Use
 
@@ -180,6 +195,7 @@ For pull requests, [docs/ci-template.yml](docs/ci-template.yml) is a starting Gi
 - It never runs your project's install, build or dev-server scripts without asking.
 - Network use is limited to: the pages of the sites you ask it to check (and the images, scripts and fonts those pages load); installing Playwright and axe-core from npm and Chromium from Playwright's download server, once, when you agree at install.
 - Reports and screenshots stay on your computer, in a folder git ignores.
+- The bundled skills add two network uses, each only on your yes: `accessibility-engineering`'s audit script downloads `@axe-core/cli` and `pa11y` with `npx`, and `hallmark` can generate images through Together AI only when you have set `TOGETHER_API_KEY` and asked it for generated images.
 
 ## Develop
 
@@ -187,7 +203,7 @@ For pull requests, [docs/ci-template.yml](docs/ci-template.yml) is a starting Gi
 npm test
 ```
 
-The end-to-end test runs the real browser against a local site with known problems, and is skipped when Chromium is not installed (`npx playwright install chromium`).
+`npm test` runs this repository's own tests; the bundled skills keep their upstream tests, which are theirs. The end-to-end test runs the real browser against a local site with known problems, and is skipped when Chromium is not installed (`npx playwright install chromium`).
 
 GitHub Actions ([.github/workflows/test.yml](.github/workflows/test.yml)) runs the tests on Windows, macOS and Linux with Node 20 and 24, then installs Chromium and runs every test plus a check of two public sites, and keeps those reports for a week.
 
@@ -199,10 +215,11 @@ skills/frontend-spidey/       the /frontend-spidey skill
   scripts/spidey.mjs          the automatic checks
   scripts/lib/                crawling, measuring in the browser, analysis, brand, report
 skills/spidey-eyes/           the review-only /spidey-eyes skill
+skills/<bundled>/             five design skills from other projects, unmodified (see CREDITS.md)
 docs/                         coverage and a CI template
 tests/                        node:test suite and a fixture site
 ```
 
 ## Credits and license
 
-[MIT](LICENSE) for this repository. It is a sibling of [security-spidey](https://github.com/workershahacc/security-spidey). Every project it runs, links to or took ideas from is in [CREDITS.md](CREDITS.md), each keeping its own license.
+[MIT](LICENSE) for this repository. It is a sibling of [security-spidey](https://github.com/workershahacc/security-spidey). Every project it bundles, runs, links to or took ideas from is in [CREDITS.md](CREDITS.md), each keeping its own licence.

@@ -53,6 +53,13 @@ Look for what the script cannot measure, and add it to your findings as "seen in
 
 Say which pages and sizes you looked at. If there were too many to look at all, say which you skipped.
 
+### The bundled design skills
+
+frontend-spidey ships with design skills from other projects (credited in the repository's `CREDITS.md`), installed beside it. Use them as the lens for what the script cannot measure. Each one's own rules apply when you follow it, and these Rules still apply on top. If one is missing, say so and carry on without it.
+
+- **Does it look designed, or generated?** Read the Floor in `${CLAUDE_SKILL_DIR}/../hallmark/SKILL.md` and judge the screenshots against it: tokens for every colour and font, focus states, no eyebrow labels or tracked capitals, no purple-to-blue gradient, no card inside a card, the hero's headline and action visible without scrolling, a capped and centred container. Report what you see as "seen in the screenshot". For a full design audit with file and line references, offer the user a **Hallmark audit** and run it only on their yes, by following that skill as `audit <project folder or dev-server URL>`. It reports and changes nothing.
+- **Accessibility beyond the automatic rules:** `${CLAUDE_SKILL_DIR}/../accessibility-engineering/SKILL.md` for keyboard, focus order, screen-reader and contrast triage. Do not run its `scripts/audit-a11y.sh` without the user's yes: it downloads packages with `npx`.
+
 ## 4. Brand
 
 Read the report's **Brand sheet** and the "Across the site" findings, then `references/brand.md`. Find where the project defines its colours and fonts (Tailwind config or `@theme`, CSS custom properties in a global stylesheet, a theme file, or nowhere). Propose one brand: a primary colour, one or two supporting colours, a grey scale, one or two fonts, a type scale, two or three button variants and two or three corner sizes, chosen from what the site already uses most. Show the user the proposal before changing anything; the brand is their decision.
@@ -68,3 +75,10 @@ Lead with the **top 3**: what a visitor gets, on which pages and screen sizes, h
 ## 7. Fix
 
 Offer to fix. When the user agrees, follow `references/fixing.md`: fix at the shared component or the theme, not page by page; one problem at a time; rerun the same pages and sizes with `--only` and compare the new screenshots with the old ones. Leave committing, pushing and deploying to the user. `references/by-hand.md` is the checklist for what only a person on a real phone can confirm.
+
+While fixing:
+
+- Build or change components the way `${CLAUDE_SKILL_DIR}/../frontend-ui-engineering/SKILL.md` describes: responsive from the smallest screen up, every state (hover, focus, loading, empty, error), accessible by default.
+- When a brand is agreed, write it as tokens in the project's own system; `${CLAUDE_SKILL_DIR}/../hallmark/references/export-formats.md` shows the token layouts for CSS, Tailwind and design-token files.
+- Safari and iPhone differences the by-hand list turns up: `${CLAUDE_SKILL_DIR}/../cross-browser-testing/SKILL.md`.
+- Once the pages look right, offer to keep them that way: `${CLAUDE_SKILL_DIR}/../visual-testing/SKILL.md` sets up screenshot tests that fail when a layout changes. That adds files and possibly packages to the project, so it needs the user's yes.
