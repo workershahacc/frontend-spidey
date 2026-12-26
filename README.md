@@ -42,7 +42,7 @@ What is checked, against which standard, and at what threshold is in [docs/cover
 
 ## Design skills it brings together
 
-Numbers catch broken layouts; they do not catch a page that looks generated, a component with no focus state, or a Safari-only bug. For that, frontend-spidey bundles five open-source design skills, unmodified and under their own licences, and `/frontend-spidey` reads them at the right step. Each also works on its own as a command.
+Numbers catch broken layouts; they do not catch a page that looks generated, a component with no focus state, or a Safari-only bug. For that, frontend-spidey bundles fourteen open-source design skills from eight projects, unmodified and under their own licences, and `/frontend-spidey` reads them at the right step. Each also works on its own as a command.
 
 | Skill | From | What `/frontend-spidey` uses it for |
 | --- | --- | --- |
@@ -51,8 +51,23 @@ Numbers catch broken layouts; they do not catch a page that looks generated, a c
 | `accessibility-engineering` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) | Keyboard, focus, screen-reader and contrast triage beyond the automatic rules |
 | `cross-browser-testing` | [petrkindlmann/qa-skills](https://github.com/petrkindlmann/qa-skills) (MIT) | Safari and iPhone differences |
 | `visual-testing` | [petrkindlmann/qa-skills](https://github.com/petrkindlmann/qa-skills) (MIT) | Screenshot tests that keep the fixed pages from breaking again (on your yes, since it adds to your project) |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) | A scored design critique of the screenshots, and its layout, type and polish playbooks when fixing |
+| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) | UX rules ranked by priority, from accessibility and touch down to charts |
+| `no-slop-ui` | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) (MIT) | Buried actions, hard-to-scan tables and missing states on dashboards, forms and app screens; palettes for the brand |
+| `no-slop-design` | [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) (MIT) | An anti-template checklist to grade the screenshots, and colour and type guides for the brand |
+| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) | A second opinion on choices that read as templated defaults |
+| `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) | Press, hover and focus states, popovers and transitions when fixing |
+| `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) | Reviewing motion, which the script cannot see |
+| `mobile-native` | [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) | The small fixes that make a web page feel right on a phone |
+| `fix-layout-shift` | [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) | Finding the cause of a page that jumps while it loads |
 
-Each bundled folder under `skills/` has an `UPSTREAM.md` naming the exact commit it was copied from, and its licence beside it.
+Each bundled folder under `skills/` has an `UPSTREAM.md` naming the exact commit it was copied from, and its licence beside it. During a review, `/frontend-spidey` only reads these skills' guides; their own scripts run only on your yes.
+
+Three more design skills are recommended but not bundled. Install them from their own repositories if you want them:
+
+- [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT): about 120 MB with its photo library, and it adds a hook that runs at the end of every Claude turn, so it is better installed on purpose than shipped inside this check.
+- [design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop): it has no licence, so it cannot be copied here.
+- [affectUI](https://github.com/flohoeller/affectui) (MIT): React components for AI-agent products, for building rather than reviewing.
 
 ## Install
 
@@ -74,7 +89,7 @@ git clone https://github.com/workershahacc/frontend-spidey "$HOME\frontend-spide
 node "$HOME\frontend-spidey\install.mjs"
 ```
 
-The installer links both commands into `~/.claude/skills/` (or `$CLAUDE_CONFIG_DIR/skills`) as `frontend-spidey` and `spidey-eyes`, and the five bundled design skills beside them. **Keep the cloned folder**: the links point to it. If a folder named `frontend-spidey` or `spidey-eyes` is already there and was not made by this installer, it stops and changes nothing. If you already have one of the bundled skills installed, yours is kept and used. Add `--core` to link only the two commands.
+The installer links both commands into `~/.claude/skills/` (or `$CLAUDE_CONFIG_DIR/skills`) as `frontend-spidey` and `spidey-eyes`, and the bundled design skills beside them. **Keep the cloned folder**: the links point to it. If a folder named `frontend-spidey` or `spidey-eyes` is already there and was not made by this installer, it stops and changes nothing. If you already have one of the bundled skills installed, yours is kept and used. Add `--core` to link only the two commands.
 
 It then asks before installing what the check needs to see pages like a visitor: [Playwright](https://playwright.dev) and [axe-core](https://github.com/dequelabs/axe-core) at the exact versions in `package-lock.json` (with install scripts off), and Playwright's Chromium browser (about 150 MB). Add `--yes` to skip the question, or `--links-only` to install nothing.
 
@@ -195,7 +210,7 @@ For pull requests, [docs/ci-template.yml](docs/ci-template.yml) is a starting Gi
 - It never runs your project's install, build or dev-server scripts without asking.
 - Network use is limited to: the pages of the sites you ask it to check (and the images, scripts and fonts those pages load); installing Playwright and axe-core from npm and Chromium from Playwright's download server, once, when you agree at install.
 - Reports and screenshots stay on your computer, in a folder git ignores.
-- The bundled skills add two network uses, each only on your yes: `accessibility-engineering`'s audit script downloads `@axe-core/cli` and `pa11y` with `npx`, and `hallmark` can generate images through Together AI only when you have set `TOGETHER_API_KEY` and asked it for generated images.
+- The bundled skills add network uses of their own, each only on your yes: `accessibility-engineering`'s audit script downloads `@axe-core/cli` and `pa11y` with `npx`; `hallmark` can generate images through Together AI only when you have set `TOGETHER_API_KEY` and asked it for generated images; `impeccable`'s launcher can download Impeccable's engine program (checked against the checksums shipped with it); and `no-slop-design`'s `shoot.py --profile` opens the competitor pages you give it.
 
 ## Develop
 
@@ -215,7 +230,7 @@ skills/frontend-spidey/       the /frontend-spidey skill
   scripts/spidey.mjs          the automatic checks
   scripts/lib/                crawling, measuring in the browser, analysis, brand, report
 skills/spidey-eyes/           the review-only /spidey-eyes skill
-skills/<bundled>/             five design skills from other projects, unmodified (see CREDITS.md)
+skills/<bundled>/             fourteen design skills from other projects, unmodified (see CREDITS.md)
 docs/                         coverage and a CI template
 tests/                        node:test suite and a fixture site
 ```
