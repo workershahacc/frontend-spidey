@@ -50,6 +50,7 @@ Copied unmodified into `skills/`, each with its licence and an `UPSTREAM.md` nam
 | `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | `82d613b` |
 | `mobile-native` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | `82d613b` |
 | `fix-layout-shift` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | `82d613b` |
+| `design-taste-frontend` (Taste Skill) | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx and contributors | MIT | `033b4aa` |
 
 `no-slop-ui` and `no-slop-design` leave out folders the skills do not read (their CI, screenshots and test prompts); each `UPSTREAM.md` lists them.
 
@@ -57,7 +58,6 @@ Copied unmodified into `skills/`, each with its licence and an `UPSTREAM.md` nam
 
 | Project | Licence | Why it is linked rather than copied |
 | --- | --- | --- |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | About 120 MB with its photo library, and it adds a hook that runs at the end of every Claude turn; better installed on purpose from its own repository |
 | [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | None stated | With no licence, it cannot be copied or shared here; read it on GitHub |
 
 ## Looked at and left out

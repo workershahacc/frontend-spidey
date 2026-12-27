@@ -34,6 +34,7 @@ const BUNDLED = [
   'hallmark', 'frontend-ui-engineering', 'accessibility-engineering', 'visual-testing', 'cross-browser-testing',
   'impeccable', 'ui-ux-pro-max', 'no-slop-ui', 'no-slop-design', 'frontend-design',
   'emil-design-eng', 'review-animations', 'mobile-native', 'fix-layout-shift',
+  'design-taste-frontend',
 ];
 const repo = dirname(fileURLToPath(import.meta.url));
 const skills = join(process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude'), 'skills');
