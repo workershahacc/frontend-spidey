@@ -30,7 +30,12 @@ if (values.help) {
 const NAMES = ['frontend-spidey', 'spidey-eyes'];
 // Design skills bundled from other projects (see CREDITS.md). /frontend-spidey reads them; each is also its own command.
 // If you already have one of these names installed, yours is kept.
-const BUNDLED = ['hallmark', 'frontend-ui-engineering', 'accessibility-engineering', 'visual-testing', 'cross-browser-testing'];
+const BUNDLED = [
+  'hallmark', 'frontend-ui-engineering', 'accessibility-engineering', 'visual-testing', 'cross-browser-testing',
+  'impeccable', 'ui-ux-pro-max', 'no-slop-ui', 'no-slop-design', 'frontend-design',
+  'emil-design-eng', 'review-animations', 'mobile-native', 'fix-layout-shift',
+  'design-taste-frontend',
+];
 const repo = dirname(fileURLToPath(import.meta.url));
 const skills = join(process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude'), 'skills');
 const pairs = NAMES.map((name) => ({ source: join(repo, 'skills', name), link: join(skills, name) }));

@@ -59,10 +59,21 @@ frontend-spidey ships with design skills from other projects (credited in the re
 
 - **Does it look designed, or generated?** Read the Floor in `${CLAUDE_SKILL_DIR}/../hallmark/SKILL.md` and judge the screenshots against it: tokens for every colour and font, focus states, no eyebrow labels or tracked capitals, no purple-to-blue gradient, no card inside a card, the hero's headline and action visible without scrolling, a capped and centred container. Report what you see as "seen in the screenshot". For a full design audit with file and line references, offer the user a **Hallmark audit** and run it only on their yes, by following that skill as `audit <project folder or dev-server URL>`. It reports and changes nothing.
 - **Accessibility beyond the automatic rules:** `${CLAUDE_SKILL_DIR}/../accessibility-engineering/SKILL.md` for keyboard, focus order, screen-reader and contrast triage. Do not run its `scripts/audit-a11y.sh` without the user's yes: it downloads packages with `npx`.
+- **Templated defaults:** `${CLAUDE_SKILL_DIR}/../frontend-design/SKILL.md` (Anthropic) and `${CLAUDE_SKILL_DIR}/../no-slop-design/references/anti-slop.md` name the choices that make a page read as a template. Use them as a second opinion beside Hallmark's Floor, and grade the screenshots with `${CLAUDE_SKILL_DIR}/../no-slop-design/references/review-checklist.md`.
+- **Can a visitor find the main action and read the data?** For dashboards, forms, tables and app screens, check against `${CLAUDE_SKILL_DIR}/../no-slop-ui/references/banned-patterns.md` (buried actions, hard-to-scan tables, missing states) and `${CLAUDE_SKILL_DIR}/../no-slop-ui/examples/review-checklist.md`.
+- **UX rules by priority:** `${CLAUDE_SKILL_DIR}/../ui-ux-pro-max/SKILL.md` ranks UX checks from accessibility and touch down to charts; its full rules are in `references/quick-reference.md`. Read them; its search scripts need Python 3 and are optional.
+- **A scored design critique:** `${CLAUDE_SKILL_DIR}/../impeccable/reference/critique-rubric.md` scores a page against UX heuristics. Read it and apply it to the screenshots yourself. Do not run Impeccable's `scripts/impeccable` launcher without the user's yes: it can download Impeccable's engine program.
+- **Taste:** the Direction and Finish sections of `${CLAUDE_SKILL_DIR}/../design-taste-frontend/SKILL.md` (Taste Skill) say what a clear opening looks like and list the tells to avoid (eyebrows, card trios, badges, glow, preset purple, uppercase mono labels). Judge the screenshots against them. Its scripts and its end-of-turn hook belong to building with that skill: do not run them during a review.
+- **Does it feel right on a phone?** `${CLAUDE_SKILL_DIR}/../mobile-native/SKILL.md` lists the small fixes that make a web page feel installed (the 100vh bug, inputs that zoom, tap flashes, content under the notch, sticky hover). When the report has layout-shift findings, `${CLAUDE_SKILL_DIR}/../fix-layout-shift/SKILL.md` finds their cause.
+- **Motion:** when pages animate, review it with `${CLAUDE_SKILL_DIR}/../review-animations/SKILL.md`; the script cannot see motion, so say which animations you judged from code rather than watched.
+
+Do not run any bundled skill's own scripts, hooks or installers during a review unless the user says yes; read their guides. The review stays read-only.
 
 ## 4. Brand
 
 Read the report's **Brand sheet** and the "Across the site" findings, then `references/brand.md`. Find where the project defines its colours and fonts (Tailwind config or `@theme`, CSS custom properties in a global stylesheet, a theme file, or nowhere). Propose one brand: a primary colour, one or two supporting colours, a grey scale, one or two fonts, a type scale, two or three button variants and two or three corner sizes, chosen from what the site already uses most. Show the user the proposal before changing anything; the brand is their decision.
+
+When the site's own colours or fonts are too scattered to choose from, `${CLAUDE_SKILL_DIR}/../no-slop-ui/references/colour-palettes.md`, `${CLAUDE_SKILL_DIR}/../no-slop-design/references/color.md` and `${CLAUDE_SKILL_DIR}/../no-slop-design/references/typography.md` help pick a palette and type that suit the product. Offer them as options next to what the site already uses, never in its place.
 
 ## 5. Trace each finding to the code
 
@@ -80,5 +91,8 @@ While fixing:
 
 - Build or change components the way `${CLAUDE_SKILL_DIR}/../frontend-ui-engineering/SKILL.md` describes: responsive from the smallest screen up, every state (hover, focus, loading, empty, error), accessible by default.
 - When a brand is agreed, write it as tokens in the project's own system; `${CLAUDE_SKILL_DIR}/../hallmark/references/export-formats.md` shows the token layouts for CSS, Tailwind and design-token files.
-- Safari and iPhone differences the by-hand list turns up: `${CLAUDE_SKILL_DIR}/../cross-browser-testing/SKILL.md`.
+- Safari and iPhone differences the by-hand list turns up: `${CLAUDE_SKILL_DIR}/../cross-browser-testing/SKILL.md`; the web-on-phone fixes in `${CLAUDE_SKILL_DIR}/../mobile-native/SKILL.md`.
+- Spacing, hierarchy and type fixes: Impeccable's playbooks `${CLAUDE_SKILL_DIR}/../impeccable/reference/layout.md`, `typeset.md` and `polish.md`, and read its `reference/craft-floor.md` before editing UI. Use them as guides; its launcher still needs the user's yes.
+- Press, hover and focus states, popovers and transitions: `${CLAUDE_SKILL_DIR}/../emil-design-eng/SKILL.md`.
+- Layout-shift fixes: `${CLAUDE_SKILL_DIR}/../fix-layout-shift/SKILL.md`.
 - Once the pages look right, offer to keep them that way: `${CLAUDE_SKILL_DIR}/../visual-testing/SKILL.md` sets up screenshot tests that fail when a layout changes. That adds files and possibly packages to the project, so it needs the user's yes.

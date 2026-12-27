@@ -2,7 +2,7 @@
 
 frontend-spidey stands on these projects. Their authors did the hard part.
 
-No source code from them is copied into this repository. Packages are installed from npm at pinned versions and run unmodified; standards and guides are linked. Where a check here was built from another project's ideas or published thresholds, the row says so.
+Apart from the bundled design skills listed below, no source code from them is copied into this repository. Packages are installed from npm at pinned versions and run unmodified; standards and guides are linked. Where a check here was built from another project's ideas or published thresholds, the row says so.
 
 ## Run by frontend-spidey
 
@@ -41,6 +41,24 @@ Copied unmodified into `skills/`, each with its licence and an `UPSTREAM.md` nam
 | `accessibility-engineering` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Addy Osmani | MIT | `57d90c8` |
 | `cross-browser-testing` | [petrkindlmann/qa-skills](https://github.com/petrkindlmann/qa-skills) | Petr Kindlmann | MIT | `5087a34` |
 | `visual-testing` | [petrkindlmann/qa-skills](https://github.com/petrkindlmann/qa-skills) | Petr Kindlmann | MIT | `5087a34` |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus and contributors | Apache-2.0 (with its `NOTICE.md`) | `a80f046` |
+| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Next Level Builder | MIT | `6ee57c6` |
+| `no-slop-ui` | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | Leo Stehlik | MIT | `50a6a72` |
+| `no-slop-design` | [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) | Agshin Rajabov and contributors | MIT | `ae2ecc2` |
+| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic | Apache-2.0 | `719bc4d` |
+| `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | `82d613b` |
+| `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | `82d613b` |
+| `mobile-native` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | `82d613b` |
+| `fix-layout-shift` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | `82d613b` |
+| `design-taste-frontend` (Taste Skill) | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx and contributors | MIT | `033b4aa` |
+
+`no-slop-ui` and `no-slop-design` leave out folders the skills do not read (their CI, screenshots and test prompts); each `UPSTREAM.md` lists them.
+
+## Recommended, not bundled
+
+| Project | Licence | Why it is linked rather than copied |
+| --- | --- | --- |
+| [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | None stated | With no licence, it cannot be copied or shared here; read it on GitHub |
 
 ## Looked at and left out
 
@@ -51,3 +69,8 @@ These were considered and are not bundled. Each licence would allow reuse; they 
 | [MengTo/threeui](https://github.com/MengTo/threeui) | MIT | A 3D UI component catalogue to build with, not a review |
 | [h4ckf0r0day/obscura](https://github.com/h4ckf0r0day/obscura) | Apache-2.0 | A headless browser engine; frontend-spidey already renders with Playwright |
 | The other skills in addyosmani/agent-skills and petrkindlmann/qa-skills | MIT | General engineering and QA, not design; `mobile-testing` covers native apps, not websites |
+| [flohoeller/affectui](https://github.com/flohoeller/affectui) | MIT | React components for AI-agent products, to build with, not a review |
+| The other skills in anthropics/skills | Apache-2.0 or source-available | Documents, art, slides and tools, not front-end design review |
+| The other skills in emilkowalski/skills | MIT | Building new animations, Swift, React Native and library picks; the four bundled ones are the review and fix skills |
+| The other skills in nextlevelbuilder/ui-ux-pro-max-skill | MIT | Banners, slides, logos and brand content, some through paid image APIs |
+| `taste-copywriting` in Leonxlnx/taste-skill | MIT | Copywriting, not design |

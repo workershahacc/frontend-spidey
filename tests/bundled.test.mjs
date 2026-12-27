@@ -15,7 +15,9 @@ test('every bundled skill keeps its licence, its source note and a credit', () =
   for (const name of bundled) {
     const dir = join(root, 'skills', name);
     assert.ok(existsSync(join(dir, 'SKILL.md')), `${name}: SKILL.md`);
-    assert.match(readFileSync(join(dir, 'LICENSE'), 'utf8'), /MIT License|Apache License/, `${name}: LICENSE`);
+    const licence = ['LICENSE', 'LICENSE.txt'].map((f) => join(dir, f)).find((f) => existsSync(f));
+    assert.ok(licence, `${name}: LICENSE`);
+    assert.match(readFileSync(licence, 'utf8'), /MIT License|Apache License/, `${name}: LICENSE`);
     const upstream = readFileSync(join(dir, 'UPSTREAM.md'), 'utf8');
     const [, repo] = upstream.match(/github\.com\/([\w.-]+\/[\w.-]+)\)/) || [];
     assert.ok(repo, `${name}: UPSTREAM.md names its repository`);
